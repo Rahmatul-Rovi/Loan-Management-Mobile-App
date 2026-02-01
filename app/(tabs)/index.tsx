@@ -1,98 +1,132 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { FontAwesome } from '@expo/vector-icons';
+import { useRouter } from 'expo-router'; // 1. Router import korlam
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function LoanDashboard() {
+  const router = useRouter(); // 2. Router define korlam
 
-export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView style={styles.container}>
+      {/* Header Section */}
+      <View style={styles.header}>
+        <View>
+          <Text style={styles.welcome}>Welcome back,</Text>
+          <Text style={styles.title}>Rovinson Brother</Text>
+        </View>
+        <TouchableOpacity onPress={() => router.push('/profile')}>
+          <FontAwesome name="user-circle" size={40} color="#2196f3" />
+        </TouchableOpacity>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Stats Cards */}
+      <View style={styles.statsContainer}>
+        <View style={styles.card}>
+          <FontAwesome name="money" size={24} color="#f57f17" />
+          <Text style={styles.cardLabel}>Active Loan</Text>
+          <Text style={styles.cardAmount}>৳ 50,000</Text>
+        </View>
+        <View style={[styles.card, {backgroundColor: '#e3f2fd'}]}>
+          <FontAwesome name="calendar" size={24} color="#1976d2" />
+          <Text style={styles.cardLabel}>Next Payment</Text>
+          <Text style={[styles.cardAmount, {color: '#1976d2'}]}>৳ 2,500</Text>
+        </View>
+      </View>
+
+      {/* Quick Actions */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Quick Actions</Text>
+        
+        {/* Apply Loan Button - Navigation added */}
+        <TouchableOpacity 
+          style={styles.actionButton} 
+          onPress={() => router.push('/apply')} 
+        >
+          <View style={styles.iconCircle}>
+            <FontAwesome name="send" size={18} color="white" />
+          </View>
+          <Text style={styles.buttonText}>Apply for New Loan</Text>
+          <FontAwesome name="chevron-right" size={14} color="#fff" style={{marginLeft: 'auto'}} />
+        </TouchableOpacity>
+        
+        {/* History Button */}
+        <TouchableOpacity 
+          style={[styles.actionButton, {backgroundColor: '#4caf50'}]}
+          onPress={() => router.push('/explore')}
+        >
+          <View style={[styles.iconCircle, {backgroundColor: '#388e3c'}]}>
+            <FontAwesome name="history" size={18} color="white" />
+          </View>
+          <Text style={styles.buttonText}>Transaction History</Text>
+          <FontAwesome name="chevron-right" size={14} color="#fff" style={{marginLeft: 'auto'}} />
+        </TouchableOpacity>
+      </View>
+
+      {/* Bottom Info Card */}
+      <View style={styles.infoBox}>
+        <FontAwesome name="info-circle" size={20} color="#666" />
+        <Text style={styles.infoText}>Your credit score has improved by 5% this month!</Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: { flex: 1, backgroundColor: '#fdfdfd' },
+  header: { 
+    padding: 25, 
+    paddingTop: 60, 
+    backgroundColor: '#fff', 
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
     alignItems: 'center',
-    gap: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee'
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  welcome: { fontSize: 14, color: '#888', textTransform: 'uppercase', letterSpacing: 1 },
+  title: { fontSize: 22, fontWeight: 'bold', color: '#1a1a1a' },
+  statsContainer: { flexDirection: 'row', padding: 15, justifyContent: 'space-between' },
+  card: { 
+    backgroundColor: '#fff9c4', 
+    padding: 20, 
+    borderRadius: 20, 
+    width: '48%', 
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  cardLabel: { fontSize: 13, color: '#555', marginTop: 10 },
+  cardAmount: { fontSize: 19, fontWeight: 'bold', marginTop: 5, color: '#f57f17' },
+  section: { padding: 20 },
+  sectionTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 20, color: '#333' },
+  actionButton: { 
+    backgroundColor: '#2196f3', 
+    padding: 15, 
+    borderRadius: 15, 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    marginBottom: 15,
+    elevation: 3
   },
+  iconCircle: {
+    width: 35,
+    height: 35,
+    borderRadius: 18,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 15
+  },
+  buttonText: { color: 'white', fontSize: 16, fontWeight: '600' },
+  infoBox: {
+    margin: 20,
+    padding: 15,
+    backgroundColor: '#f1f1f1',
+    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  infoText: { marginLeft: 10, color: '#666', fontSize: 13, flex: 1 }
 });
